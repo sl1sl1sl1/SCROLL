@@ -1,0 +1,671 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-light: #f7f9f5;
+    --blue-dark: #243884;
+    --blue-darker: #243884;
+    --blue-darkest: #243884;
+    --text-dark: #243884;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'ROMIE', sans-serif;
+    font-weight: normal;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    word-wrap: break-word;
+}
+
+/* Ensure all text elements use ROMIE Regular */
+h1, h2, h3, h4, h5, h6, p, span, div, a, li, td, th, label, input, textarea, select, button {
+    font-family: 'ROMIE', sans-serif;
+    font-weight: normal;
+}
+
+/* Mobile-only line break - hidden on desktop */
+.br.mobile-only,
+br.mobile-only {
+    display: none;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+.section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--bg-light);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+/* Sticky Header */
+.sticky-header {
+    position: fixed;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    font-family: 'ROMIE', sans-serif;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* Hero Section */
+.hero-section {
+    flex-direction: column;
+    padding: 120px 40px 80px;
+}
+
+.hero-image {
+    max-width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Product Section */
+.product-section {
+    padding: 120px 40px 80px;
+    margin-bottom: 120px;
+}
+
+.product-heading {
+    font-family: 'ROMIE', sans-serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    margin-bottom: 17px;
+    letter-spacing: 0.02em;
+}
+
+.product-subheading {
+    font-family: 'ROMIE', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    margin-bottom: 80px;
+    letter-spacing: 0.05em;
+}
+
+.product-image-wrapper {
+    position: relative;
+    margin: 0 auto 60px;
+    display: block;
+    width: 100%;
+    max-width: 430px;
+}
+
+.product-image-square {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.product-image-container {
+    margin: 60px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 500px;
+}
+
+.toilet-paper-roll {
+    width: 200px;
+    height: 250px;
+    position: relative;
+    perspective: 1000px;
+}
+
+.tp-pattern {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tp-pattern.diamond {
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            var(--blue-dark) 0px,
+            var(--blue-dark) 15px,
+            #ffffff 15px,
+            #ffffff 30px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            var(--blue-dark) 0px,
+            var(--blue-dark) 15px,
+            #ffffff 15px,
+            #ffffff 30px
+        );
+    background-blend-mode: normal;
+}
+
+.tp-logo {
+    font-size: 60px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    font-family: 'ROMIE', sans-serif;
+    border: 2px solid var(--blue-dark);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.product-info {
+    position: absolute;
+    bottom: -70px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.product-left {
+    text-align: left;
+}
+
+.product-right {
+    text-align: right;
+}
+
+.product-number,
+.product-price,
+.product-quantity,
+.product-type {
+    font-family: 'ROMIE', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    line-height: 18px;
+}
+
+.product-number {
+    margin-bottom: 10px;
+}
+
+.product-quantity {
+    margin-bottom: 10px;
+}
+
+/* Philosophy Section */
+.philosophy-section {
+    padding: 120px 40px 80px;
+    margin-top: 600px;
+    align-items: flex-start;
+}
+
+.philosophy-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.philosophy-left {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.philosophy-image {
+    width: 50%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+.philosophy-right {
+    padding: 40px 0;
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.philosophy-heading {
+    font-family: 'ROMIE', sans-serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.philosophy-text {
+    font-family: 'ROMIE', sans-serif !important;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--text-dark);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.philosophy-text p {
+    font-family: 'ROMIE', sans-serif !important;
+    margin-bottom: 24px;
+}
+
+.philosophy-closing {
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* Instagram Section */
+.instagram-section {
+    padding: 120px 40px 80px;
+    flex-direction: column;
+}
+
+.blue-square {
+    width: 400px;
+    height: 400px;
+    max-width: 80vw;
+    max-height: 80vw;
+    margin: 0 auto 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.instagram-image {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    display: block;
+}
+
+.instagram-text {
+    font-family: 'ROMIE', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--blue-dark);
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .philosophy-content {
+        gap: 30px;
+    }
+
+    .philosophy-image {
+        width: 60%;
+    }
+
+    .philosophy-right {
+        width: 60%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Show mobile-only line breaks */
+    br.mobile-only {
+        display: block;
+    }
+
+    .section {
+        padding: 80px 15px 40px;
+        min-height: auto;
+    }
+
+    .content {
+        padding: 0 10px;
+        max-width: 100%;
+    }
+
+    .sticky-header {
+        top: 10px;
+        font-size: 24px;
+    }
+
+    .hero-section {
+        padding: 100px 15px 60px;
+    }
+
+    .hero-image {
+        max-width: 80%;
+        margin-bottom: 120px;
+    }
+
+    .product-section {
+        padding: 80px 15px 40px;
+        margin-bottom: 60px;
+    }
+
+    .product-heading {
+        margin-top: 80px;
+    }
+
+    .product-heading {
+        font-size: 28px;
+        margin-bottom: 15px;
+        padding: 0 10px;
+    }
+
+    .product-subheading {
+        font-size: 16px;
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+
+    .product-image-wrapper {
+        margin-bottom: 30px;
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .product-image-square {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .product-info {
+        position: relative;
+        bottom: 0;
+        margin-top: 20px;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0 15px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .product-left {
+        text-align: left;
+    }
+
+    .product-right {
+        text-align: right;
+    }
+
+    .product-number,
+    .product-price,
+    .product-quantity,
+    .product-type {
+        font-size: 16px;
+        line-height: 14px;
+    }
+
+    .philosophy-section {
+        padding: 80px 15px 40px;
+        margin-top: 60px;
+    }
+
+    .philosophy-content {
+        padding: 0 10px;
+    }
+
+    .philosophy-heading {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .philosophy-image {
+        width: 92%;
+    }
+
+    .philosophy-right {
+        width: 90%;
+        padding: 20px 0;
+    }
+
+    .philosophy-text {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .philosophy-closing {
+        margin-bottom: 60px;
+    }
+
+    .philosophy-text p {
+        margin-bottom: 16px;
+    }
+
+    .instagram-section {
+        padding: 80px 20px 40px;
+    }
+
+    .blue-square {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .instagram-image {
+        width: 80%;
+        height: 80%;
+    }
+
+    .instagram-text {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    * {
+        box-sizing: border-box;
+    }
+
+    .section {
+        padding: 60px 10px 30px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .content {
+        padding: 0 5px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .sticky-header {
+        top: 8px;
+        font-size: 18px;
+    }
+
+    .hero-section {
+        padding: 80px 10px 40px;
+    }
+
+    .hero-image {
+        max-width: 90%;
+        width: 90%;
+        margin-bottom: 140px;
+    }
+
+    .product-heading {
+        margin-top: 100px;
+    }
+
+    .product-section {
+        padding: 60px 10px 30px;
+    }
+
+    .product-heading {
+        font-size: 20px;
+        padding: 0 5px;
+        word-wrap: break-word;
+    }
+
+    .product-subheading {
+        font-size: 13px;
+        padding: 0 5px;
+        word-wrap: break-word;
+    }
+
+    .product-image-wrapper {
+        padding: 0 5px;
+        width: calc(100% - 10px);
+        margin: 0 auto 30px;
+    }
+
+    .product-info {
+        padding: 0 5px;
+        width: 100%;
+        position: relative;
+        bottom: 0;
+    }
+
+    .product-left {
+        text-align: left;
+    }
+
+    .product-right {
+        text-align: right;
+    }
+
+    .product-number,
+    .product-price,
+    .product-quantity,
+    .product-type {
+        font-size: 13px;
+        line-height: 12.6px;
+        word-wrap: break-word;
+    }
+
+    .philosophy-section {
+        padding: 60px 10px 30px;
+    }
+
+    .philosophy-content {
+        padding: 0 5px;
+        gap: 20px;
+    }
+
+    .philosophy-heading {
+        font-size: 20px;
+        padding: 0 5px;
+    }
+
+    .philosophy-right {
+        padding: 15px 5px;
+        width: 100%;
+    }
+
+    .philosophy-text {
+        font-size: 13px;
+        word-wrap: break-word;
+    }
+
+    .instagram-section {
+        padding: 60px 10px 30px;
+    }
+
+    .blue-square {
+        max-width: 280px;
+    }
+
+    .philosophy-section {
+        padding: 60px 10px 30px;
+    }
+
+    .philosophy-content {
+        padding: 0 5px;
+    }
+
+    .philosophy-heading {
+        font-size: 22px;
+        padding: 0 5px;
+    }
+
+    .philosophy-right {
+        padding: 15px 5px;
+    }
+
+    .philosophy-text {
+        font-size: 13px;
+        word-wrap: break-word;
+    }
+
+    .philosophy-heading {
+        font-size: 24px;
+    }
+
+    .philosophy-image {
+        width: 92%;
+    }
+
+    .philosophy-right {
+        width: 100%;
+    }
+
+    .philosophy-text {
+        font-size: 12px;
+    }
+
+    .philosophy-closing {
+        margin-bottom: 60px;
+    }
+
+    .blue-square {
+        max-width: 300px;
+    }
+
+    .instagram-text {
+        font-size: 14px;
+    }
+}
